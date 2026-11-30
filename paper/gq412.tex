@@ -1,0 +1,197 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsmath,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\rank}{rank}
+
+\title{There is no generalized quadrangle of order $(4,12)$}
+\author{Dylan Plummer}
+\address{Case Western Reserve University School of Medicine, Cleveland, Ohio, USA}
+\author{Anton Kova\v{l}}
+\address{V\'UB banka, Bratislava, Slovakia}
+\date{Draft, 30 November 2026}
+
+\begin{document}
+
+\begin{abstract}
+A generalized quadrangle of order $(4,12)$ would have a point graph $\Gamma$ with parameters $(245,52,3,13)$. Projecting the $(-13)$-eigenspace of $\Gamma$ away from a point and its neighbors leaves $192$ vectors spanning a rank-$9$ integral lattice. A short lattice argument shows that these vectors are signed triples in $\Z^9$. An exact two-point certificate then forces their supports to form the affine plane $\mathrm{AG}(2,3)$ with every line repeated $16$ times. The lines of the quadrangle force every exterior point to have $13$ collinear points with the same support, while the signs allow at most $12$. Hence no generalized quadrangle of order $(4,12)$ or $(12,4)$ exists. Without the lines of the quadrangle, the same two-point method does not decide the strongly regular graphs with parameters $(245,52,3,13)$.
+\end{abstract}
+
+\maketitle
+
+\section{Projection at a point}
+
+A generalized quadrangle of order $(4,t)$ has $t\in\{1,2,4,6,8,11,12,16\}$ by the standard divisibility conditions and Higman's inequality~\cite{PT}. The orders $(4,11)$ and $(4,12)$ are the open cases; Adm, Bergen, Ihringer et al.~\cite{ABI} note that generalized quadrangles of order $(q,q^2-q)$ are open for $q\notin\{2,3\}$, with $(4,12)$ the next open case. For $(4,12)$, the discriminant conditions of~\cite{K} do not apply since $4+12=16$, and Afton and Swartz~\cite{AS} showed that the automorphism group is intransitive on points and on lines. The argument below assumes no symmetry.
+
+
+Let $\Gamma$ be a strongly regular graph with parameters $(245,52,3,13)$ and adjacency matrix $A$. Its spectrum is $52^1\,3^{195}\,(-13)^{49}$, and
+\[
+G=3I-A+\tfrac15J=16E,
+\]
+where $E$ is the orthogonal projection onto the $(-13)$-eigenspace. Write $G$ as the Gram matrix of vectors $u_v\in\R^{49}$; then $\sum_v u_vu_v^\top=16I$. The entries of $G$ are $16/5$ on the diagonal, $-4/5$ on edges and $1/5$ on non-edges.
+
+Fix a vertex $x$, let $N$ be its $52$ neighbors and $D$ the other $192$ vertices. The graph $H$ induced on $N$ is cubic. Put
+\[
+p_i=u_i+\tfrac14u_x\ (i\in N),\qquad q_z=u_z-\tfrac1{16}u_x\ (z\in D),
+\]
+the projections orthogonal to $u_x$. Their Gram blocks are $3I-A_H$, $\;3I-A_D+\tfrac3{16}J\;$ and $\langle p_i,q_z\rangle=\tfrac14-[i\sim z]$.
+
+Assume now that $N$ induces $13K_4$, which is the case when $\Gamma$ is the point graph of a generalized quadrangle of order $(4,12)$. Every $z\in D$ has exactly one neighbor in each $K_4$, since $\sum_{i\in K}p_i=0$ for each component $K$. Recording these neighbors gives a word of length $13$ over a four-letter alphabet. Let $W$ be the $192\times52$ incidence matrix of the words. Each letter occurs $48$ times. Two letters in different positions have $12$ common neighbors in $D$, so the words form an orthogonal array $\mathrm{OA}(192,13,4,2)$.
+
+On contrasts the Laplacian $4I-J$ of $K_4$ inverts to $\tfrac14 I$. So the projections $r_z$ of the $q_z$ orthogonal to all $p_i$ have Gram matrix $R=3I-A_D+J-\tfrac14WW^\top$. Put
+\begin{equation}\label{eq:B}
+B=4R=12I+4J-4A_D-WW^\top .
+\end{equation}
+The residual space has dimension $49-1-(52-13)=9$. All vectors other than the $q_z$ project to $0$ there, so $R^2=16R$, that is $B^2=64B$. Also $B_{zz}=3$. Evaluating a residual vector on all $u_v$ gives a $(-13)$-eigenvector of $A$ that vanishes on $\{x\}\cup N$. At $N$ the eigenvalue equation gives $W^\top B=0$.
+
+\begin{lemma}\label{lem:50}
+Every nonzero integral $(-13)$-eigenvector $f$ of $A$ has $\|f\|^2\ge50$.
+\end{lemma}
+
+\begin{proof}
+Since $A\ge0$ entrywise and $G\succeq0$,
+\[
+13\|f\|^2=|f^\top Af|\le|f|^\top A|f|\le3\|f\|^2+\tfrac15\|f\|_1^2 .
+\]
+So $\|f\|_1^2\ge50\|f\|^2$, and $\|f\|_1\le\|f\|^2$ for an integral vector.
+\end{proof}
+
+\section{Signed triples}
+
+\begin{theorem}\label{thm:triples}
+There is a $192\times9$ matrix $Z$ whose rows have exactly three nonzero entries, each $\pm1$, with
+\[
+B=ZZ^\top,\qquad Z^\top Z=64I_9,\qquad W^\top Z=0 .
+\]
+\end{theorem}
+
+\begin{proof}
+The vectors $v_z=2r_z$ have the integral Gram matrix $B$ of rank $9$, so they generate a positive definite integral lattice $\Lambda$ of rank $9$, and $\sum_zv_zv_z^\top=64I$ on $\Lambda\otimes\R$.
+
+\emph{$\det\Lambda$ is a power of $2$.} For $y\in\Lambda^\#$, tightness gives $64y=\sum_z\langle v_z,y\rangle v_z\in\Lambda$. So $64\Lambda^\#\subseteq\Lambda$, the discriminant group $\Lambda^\#/\Lambda$ has exponent dividing $64$, and $\det\Lambda=|\Lambda^\#/\Lambda|$ is a power of $2$.
+
+\emph{Reduction.} If the discriminant group $\Lambda^\#/\Lambda$, with its form $b$, has an element $a$ of order $4$, then $2a$ has $b(2a,2a)=4b(a,a)=0$ in $\mathbb Q/\Z$. If it is elementary of rank at least $2$, then $a\mapsto b(a,a)\in\tfrac12\Z/\Z$ is linear and has a nonzero kernel. In both cases we get an integral overlattice of index $2$. Repeating, $\Lambda$ lies in an integral lattice $M$ of determinant $1$ or $2$. If $\det M=2$, nondegeneracy forces the nonzero discriminant class to have norm $\tfrac12\bmod 1$.
+
+\emph{Classification.} The unimodular lattices of rank $9$ are $\Z^9$ and $E_8\perp\Z$~\cite{CS}. If $\det M=2$, gluing $M\perp A_1$ along the nonzero classes gives a unimodular lattice $L$ of rank $10$, so $\Z^{10}$ or $E_8\perp\Z^2$~\cite{CS}. With $\rho$ the root of $A_1$, $M=L\cap\rho^\perp$, because a glue vector has inner product $1$ with $\rho$. Hence $M$ is $\Z^8\perp A_1$, $E_7\perp\Z^2$ or $E_8\perp A_1$.
+
+\emph{Exclusions.} $E_8\perp A_1$ is even and has no vectors of norm $3$. In $E_8\perp\Z$ and $E_7\perp\Z^2$ a vector of norm $3$ has squared length $1$ in the odd summand $\Z^e$ ($e=1,2$). Summing over the rows gives $192$, while tightness gives $64e$. In $\Z^8\perp A_1$, with root $\rho$, the values $\langle v_z,\rho/2\rangle=\langle r_z,\rho\rangle$ are integers whose squares sum to $64\|\rho/2\|^2=32$. So $f(v)=\langle u_v,\rho\rangle$ is a nonzero integral $(-13)$-eigenvector of norm $32<50$ (it vanishes on $\{x\}\cup N$), contradicting Lemma~\ref{lem:50}.
+
+So $M=\Z^9$. Vectors of norm $3$ in $\Z^9$ are signed triples. Tightness gives $Z^\top Z=64I$, and $W^\top B=0$ gives $W^\top Z=0$.
+\end{proof}
+
+In particular every coordinate is used by exactly $64$ rows. With $\one_K$ the indicator of one $K_4$ we have $W\one_K=\one$, so $\one^\top Z=\one_K^\top W^\top Z=0$, and each coordinate takes each sign $32$ times.
+
+\section{Lines}
+
+From now on $\Gamma$ is the point graph of a generalized quadrangle of order $(4,12)$. Each of the $624$ lines not through $x$ has one point in $N$ and four in $D$. Two of these four exterior points agree in exactly one position of their words: a second agreement would give a point collinear with two points of the line. By~\eqref{eq:B} their triples therefore have inner product $-1$, and the four triples sum to $0$. In particular, for collinear $z,w\in D$ the pair has word agreement $m=1$ and inner product $-1$.
+
+\begin{lemma}\label{lem:lines}
+The four triples on such a line either all have the same support, or form two pairs with equal supports sharing one coordinate, or are the four ``vertex stars'' of a $K_4$ on six coordinates.
+\end{lemma}
+
+\begin{proof}
+Two triples with inner product $-1$ either have the same support with two opposite signs, or share exactly one coordinate with opposite signs. If two of the four have the same support, their sum is $2\sigma e_k$ with $\sigma=\pm1$. The other two then sum to $-2\sigma e_k$, so they both have sign $-\sigma$ at $k$ and cancel elsewhere, hence have a common support. A triple of the first pair and one of the second both contain $k$, with opposite signs, so their supports share exactly $k$ or coincide. Otherwise the six pairwise intersections are single coordinates, and they are distinct because three triples cannot have pairwise opposite signs at one coordinate.
+\end{proof}
+
+\section{The certificate}
+
+For an ordered pair $(z,w)$ of points of $D$, let $m$ be the number of positions where their words agree, $h$ the size of the intersection of their supports, $j$ the number of coordinates in it with opposite signs, $d=h-2j=\langle Z_z,Z_w\rangle$, and $a=[z\sim w]$. By~\eqref{eq:B}, $m+d=4$ for non-adjacent pairs $z\ne w$, and $(m,d)=(1,-1)$ for adjacent pairs (Section 3). So $(m,h,j)$ is the diagonal type $(13,3,0)$ or one of
+\[
+\begin{gathered}
+(1,1,1)^*,\ (1,3,2)^*,\ (1,3,0),\ (2,2,0),\ (3,1,0),\ (3,3,1),\\
+(4,0,0),\ (4,2,1),\ (5,1,1),\ (5,3,2),\ (6,2,2),\ (7,3,3),
+\end{gathered}
+\]
+where $^*$ marks the adjacent types; type $(1,3,0)$ is a pair of distinct points with the same signed triple. Write $\langle F\rangle$ for $\tfrac1{192}\sum_{z,w\in D}F(z,w)$, including $z=w$. Counting gives
+\begin{equation}\label{eq:mom}
+\langle a,\ m,\ d,\ md,\ h,\ [z=w]\rangle=(39,\ 624,\ 0,\ 0,\ 192,\ 1),
+\end{equation}
+using $Z^\top\one=0$, $\operatorname{tr}(WW^\top ZZ^\top)=0$ and the $64$ rows through each coordinate.
+
+\emph{Positive semidefinite kernels.} Let $P=4m-13$ and $Q=9\binom m2-3m(13-m)+\binom{13-m}2$. They are the sum over positions, and over unordered pairs of positions, of the kernel $4[\alpha=\beta]-1$ of the simplex on four letters, hence positive semidefinite. All kernels are evaluated on the rows of $W$ and $Z$. With $t_i=|Z_{z,i}|$ and $z_i=Z_{z,i}$, the feature vectors
+\[
+\begin{aligned}
+&\bigl(t_it_k-\tfrac1{12}-\tfrac27(t_i+t_k-\tfrac23)\bigr)_{i<k}, &&\bigl(z_iz_k(t_b-\tfrac17)\bigr)_{i<k,\ b\ne i,k},\\
+&\bigl(t_i-\tfrac13\bigr)_i, &&\bigl(z_i(t_b-\tfrac14)\bigr)_{i\ne b}
+\end{aligned}
+\]
+have Gram kernels $\binom h2-\tfrac14-\tfrac47(h-1)$, $\tfrac{d^2-h}2(h-2-\tfrac17)$, $h-1$ and $d(h-\tfrac32)$. Products of positive semidefinite kernels are positive semidefinite, so the following have nonnegative averages:
+\[
+\begin{aligned}
+F_1&=\tbinom h2-\tfrac14-\tfrac47(h-1), & F_2&=\tfrac{d^2-h}2\bigl(h-2-\tfrac17\bigr), & F_3&=P(h-1),\\
+F_4&=P\,d\,\bigl(h-\tfrac32\bigr), & F_5&=Q\,d .
+\end{aligned}
+\]
+
+\begin{proposition}\label{prop:cert}
+With $U=(a,m,d,md,h,[z=w])$, $y=(-7292,-63,-4611,976,1200,98676)$ and $b=(2352,2688,336,336,14)$,
+\[
+y\cdot U-\sum_{i=1}^5b_iF_i-336\,[h\ge2]=1344\,\bigl[(m,h,j)\in\{(3,3,1),(7,3,3)\}\bigr]
+\]
+on each of the $13$ types. Consequently $\langle[h\ge2]\rangle\le16$.
+\end{proposition}
+
+\begin{proof}
+The identity is checked type by type. Average it: the right side and all $b_i\langle F_i\rangle$ are nonnegative, and $y\cdot\langle U\rangle=5376=336\cdot16$ by~\eqref{eq:mom}.
+\end{proof}
+
+\begin{corollary}\label{cor:sts}
+The $192$ supports are the twelve lines of $\mathrm{AG}(2,3)$, each occurring $16$ times, and two supports never meet in exactly two coordinates.
+\end{corollary}
+
+\begin{proof}
+Let $n_{ik}$ be the number of rows using both coordinates $i$ and $k$, so $\sum_{i<k}n_{ik}=576$. By Cauchy--Schwarz and Proposition~\ref{prop:cert},
+\[
+48\le\frac1{192}\sum_{i<k}n_{ik}^2=\Bigl\langle\tbinom h2\Bigr\rangle=3\langle[h\ge2]\rangle-2\langle[h=2]\rangle\le48 .
+\]
+So all $n_{ik}=16$ and $h=2$ never occurs. Every pair of coordinates lies in exactly one support, so the distinct supports form a Steiner triple system on nine points, which is unique: $\mathrm{AG}(2,3)$.
+\end{proof}
+
+\section{The contradiction}
+
+\begin{theorem}\label{thm:main}
+There is no generalized quadrangle of order $(4,12)$, and by duality none of order $(12,4)$.
+\end{theorem}
+
+\begin{proof}
+$\mathrm{AG}(2,3)$ contains no Pasch configuration (four lines on six points, two through each point). So the third case of Lemma~\ref{lem:lines} does not occur, and every exterior point $z$ has, on each of the $13$ lines through it, another point with the same support. No line through $z$ passes through $x$, since $z\not\sim x$, so these are lines off $x$; the $13$ points are distinct and collinear with $z$.
+
+Fix a support $S$ and its $16$ rows. Up to negation there are four sign patterns on $S$, so some pattern class contains at least four rows. Pick $z$ in such a class; this choice matters, since a row in a small class could have up to $15$ partners with inner product $-1$. At least three other rows on $S$ have inner product $\pm3$ with $z$, and are therefore not collinear with $z$, since collinear points have inner product $-1$. So $z$ is collinear with at most $12$ rows on $S$, a contradiction.
+\end{proof}
+
+\begin{remark}
+\begin{enumerate}
+\item The argument uses the lines only in Section~3: collinear exterior points agree in exactly one position, and lines carry four triples summing to $0$. For an arbitrary graph with parameters $(245,52,3,13)$ and a point whose neighborhood is $13K_4$, adjacent exterior points may agree in $0,1,2$ or $3$ positions. The full two-point linear program on the product of the Hamming scheme $H(13,4)$ and the scheme of signed triples in $\Z^9$ is then feasible. The same program with the condition $m=1$ on adjacent pairs forces $\langle[h=2]\rangle=0$ and $\langle[h\ge2]\rangle=16$, as in Proposition~\ref{prop:cert}. The strongly regular graph row $(245,52,3,13)$ remains open.
+\item A second route to the contradiction (A.~Kova\v{l}): with the lines, the feasible region of the full two-point program is a single point, and there an exterior point has on average only $3$ collinear points with the same support, against the $13$ needed above.
+\item A converse holds for one neighborhood type. A graph with parameters $(245,52,3,13)$ and a vertex with neighborhood $13K_4$ exists if and only if there are an $\mathrm{OA}(192,13,4,2)$ with incidence matrix $W$ and a signed-triple matrix $Z$ with $Z^\top Z=64I$, $W^\top Z=0$ and $WW^\top+ZZ^\top\equiv0\pmod 4$ entrywise. Then $A_D=3I+J-\tfrac14(WW^\top+ZZ^\top)$.
+\item By the theorem of Makhnev~\cite{Mak}, which we have not rechecked, a graph with parameters $(245,52,3,13)$ containing a coclique of size $49$ (the Hoffman bound) is the point graph of a generalized quadrangle of order $(4,12)$. Hence every such graph has independence number at most $48$. Also, not every edge lies in a $5$-clique: otherwise the $5$-cliques would be the lines of such a quadrangle.
+\end{enumerate}
+\end{remark}
+
+\section*{Checks}
+The identity of Proposition~\ref{prop:cert}, the kernel formulas on all pairs of the $672$ signed triples and the absence of Pasch configurations in $\mathrm{AG}(2,3)$ were checked in exact arithmetic by programs written independently by each author. The second author also checked the uniqueness of $\mathrm{STS}(9)$, Lemma~\ref{lem:lines} by enumerating all completions, and the final count over all sign distributions of $16$ rows on a support, and checked the machinery of Sections~1--3 on the known quadrangles of orders $(4,1)$, $(4,2)$, $(4,4)$, $(4,8)$ and $(4,16)$. The linear programs of the remark were solved in floating point; the second author re-solved them exactly.
+
+\begin{thebibliography}{9}
+\bibitem{ABI} M.~Adm, R.~Bergen, F.~Ihringer, S.~Jaques, K.~Meagher, A.~Purdy and B.~Yang, Ovoids of generalized quadrangles of order $(q,q^2-q)$ and Delsarte cocliques in related strongly regular graphs, \emph{J.\ Combin.\ Des.}\ (2021); arXiv:1705.02066.
+\bibitem{AS} S.~Afton and E.~Swartz, On prime order automorphisms of generalized quadrangles, \emph{Algebr.\ Comb.}\ \textbf{3} (2020), doi:10.5802/alco.89.
+\bibitem{CS} J.~H.~Conway and N.~J.~A.~Sloane, The unimodular lattices of dimension up to $23$ and the Minkowski--Siegel mass constants, \emph{European J.\ Combin.}\ \textbf{3} (1982), 219--231.
+\bibitem{K} A.~Kova\v{l}, Generalized quadrangles excluded by two discriminant conditions, Zenodo, 2026, doi:10.5281/zenodo.24658670.
+\bibitem{Mak} A.~A.~Makhnev, On pseudogeometric graphs for some partial geometries, \emph{Fundam.\ Prikl.\ Mat.}\ \textbf{8} (2002), 117--127.
+\bibitem{PT} S.~E.~Payne and J.~A.~Thas, \emph{Finite Generalized Quadrangles}, 2nd ed., EMS, 2009.
+\end{thebibliography}
+
+\end{document}
