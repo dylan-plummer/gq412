@@ -4,7 +4,7 @@
   "publication_type": "preprint",
   "description": "Note and checks: a generalized quadrangle of order (4,12), equivalently (12,4), does not exist. The proof projects the least eigenspace of the point graph srg(245,52,3,13) at a point, identifies the residual vectors as signed triples in Z^9, and combines an exact two-point certificate with the lines of the quadrangle.",
   "creators": [
-    {"name": "Plummer, Dylan", "affiliation": "Case Western Reserve University School of Medicine, Cleveland, Ohio, USA"},
+    {"name": "Plummer, Dylan", "affiliation": "Case Western Reserve University School of Medicine, Cleveland, Ohio, USA", "orcid": "0000-0002-8901-5369"},
     {"name": "Kovaľ, Anton", "affiliation": "VÚB banka, Bratislava, Slovakia", "orcid": "0009-0009-3182-6626"}
   ],
   "keywords": ["generalized quadrangle", "strongly regular graph", "integral lattice", "linear programming"],
