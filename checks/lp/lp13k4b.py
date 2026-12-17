@@ -4,6 +4,18 @@ from scipy.optimize import linprog
 classes=[(0,0),(1,0),(1,1),(2,0),(2,1),(2,2),(3,0),(3,1),(3,2),(3,3)]
 Q=np.load('qtri.npy')            # rows: eigenspaces in order dims [9,8,27,216,84,180,48,63,36,1]
 dims=[9,8,27,216,84,180,48,63,36,1]
+# qtri.npy comes from lp13k4.py, whose eigenspace order depends on a seeded random element; guard the order used below
+# (rows 0, 1, 8 = linear, support-linear, signed quadratic) by recomputing each multiplicity from Q and the class sizes:
+# m_l = 672 / sum_c k_c q_l(c)^2 (q_l normalized to 1 at the identity class (3,0)). The listed dims are distinct.
+_Z=[]
+for _S in itertools.combinations(range(9),3):
+    for _s in itertools.product((1,-1),repeat=3):
+        _z=np.zeros(9,int); _z[list(_S)]=_s; _Z.append(_z)
+_Z=np.array(_Z); _h=(np.abs(_Z)@np.abs(_Z[0])); _j=(_h-_Z@_Z[0])//2
+_k=[int(((_h==h)&(_j==j)).sum()) for (h,j) in classes]
+assert Q.shape==(10,10) and np.allclose(Q[:,classes.index((3,0))],1), 'qtri.npy: unexpected shape or normalization'
+_m=[672/sum(k*q*q for k,q in zip(_k,Q[l])) for l in range(10)]
+assert np.allclose(_m,dims,atol=1e-6), f'eigenspace order of qtri.npy differs from the listed dims: {np.round(_m,3)}'
 K=lambda k,i: sum((-1)**j*3**(k-j)*comb(i,j)*comb(13-i,k-j) for j in range(k+1))
 types=[(13,3,0)]
 for m in range(13):
