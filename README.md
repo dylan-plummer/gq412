@@ -1,8 +1,10 @@
 # gq412
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25393020.svg)](https://doi.org/10.5281/zenodo.25393020)
+
 Note and checks for
 
-> D. Plummer and A. Kovaľ, *There is no generalized quadrangle of order (4,12)*, version 1.0, 17 December 2026.
+> D. Plummer and A. Kovaľ, *There is no generalized quadrangle of order (4,12)*, version 1.0, 17 December 2026, [doi:10.5281/zenodo.25393020](https://doi.org/10.5281/zenodo.25393020).
 
 A generalized quadrangle of order (4,12) would have a point graph srg(245,52,3,13) in which every neighborhood is 13K₄.
 The note proves a stronger local statement: if a vertex x of an srg(245,52,3,13) has neighborhood N = 13K₄, then some
